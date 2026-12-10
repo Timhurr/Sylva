@@ -99,5 +99,7 @@
  "(appli Santé), lisible par un secouriste même téléphone verrouillé.": "(Health app), readable by a rescuer even when the phone is locked.",
  "Remplis aussi les": "Also fill in the",
  "infos d'urgence du téléphone": "phone's emergency information",
- "(Paramètres > Sécurité et urgence), lisibles par un secouriste même téléphone verrouillé.": "(Settings > Safety & emergency), readable by a rescuer even when the phone is locked."
+ "(Paramètres > Sécurité et urgence), lisibles par un secouriste même téléphone verrouillé.": "(Settings > Safety & emergency), readable by a rescuer even when the phone is locked.",
+ "Pas de réseau : réessaie quand tu as une connexion": "No network: try again when you have a connection",
+ "Serveur des comptes injoignable : réessaie dans quelques minutes": "Account server unreachable: try again in a few minutes"
 }

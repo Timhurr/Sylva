@@ -175,6 +175,7 @@
     if (/password.*(at least|short|characters)|weak/i.test(m)) return "Mot de passe trop court ou trop simple (8 caractères minimum)";
     if (/rate limit|too many|security purposes/i.test(m)) return "Trop d'essais : attends une minute et réessaie";
     if (/expired|invalid.*(otp|token)|token.*(invalid|expired)/i.test(m)) return "Code incorrect ou expiré";
+    if (/failed to fetch|networkerror|load failed|network request failed/i.test(m)) return navigator.onLine === false ? "Pas de réseau : réessaie quand tu as une connexion" : "Serveur des comptes injoignable : réessaie dans quelques minutes";
     return m || "Erreur";
   }
   function renderAccount() {
