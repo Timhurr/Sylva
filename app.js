@@ -1,8 +1,11 @@
 /* Bivaska – V1 (test terrain) */
 (function () {
   "use strict";
+  var IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), installEvt = null;
+  document.documentElement.classList.add(IOS ? "ios" : "android");
 
-  var VERSION = "0.9.109";
+
+  var VERSION = "0.9.110";
   // Premier lancement : aucune donnée Bivaska encore enregistrée (lu avant que l'initialisation n'en écrive)
   var FIRST_RUN = (function () {
     try {
@@ -178,7 +181,7 @@
     journalOnPos();
   }
   function onPosErr(err) {
-    if (err && err.code === 1) toast("Localisation refusée : activez-la dans Réglages > Safari");
+    if (err && err.code === 1) toast(IOS ? "Localisation refusée : activez-la dans Réglages > Safari" : "Localisation refusée : autorise-la dans les réglages du site (cadenas à côté de l'adresse)");
   }
   var geoWatch = null;
   function startGeo() {
@@ -2877,7 +2880,7 @@
     $("#sigOverlay").className = "sig-overlay sig-" + sig.color;
     $("#sigTitle").textContent = kind === "sifflet" ? "Sifflet de détresse" : "Signal SOS lumineux";
     $("#sigHelp").textContent = kind === "sifflet"
-      ? "3 coups de sifflet, une pause, en boucle : le signal de détresse. Volume à fond, mode silencieux coupé (bouton sur le côté de l'iPhone)."
+      ? "3 coups de sifflet, une pause, en boucle : le signal de détresse. Volume à fond, mode silencieux et Ne pas déranger coupés."
       : "SOS en morse (· · · — — — · · ·). Luminosité de l'écran au maximum, écran tourné vers les secours.";
     $("#sigColor").hidden = kind === "sifflet";
     $("#sigSound").innerHTML = ic(sig.sound ? "son" : "muet", "ic-in") + (sig.sound ? " Son activé" : " Son coupé");
@@ -3178,7 +3181,7 @@
       '<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="estGo">' + (est.on ? "En cours…" : "Partir d'ici") + '</button><button type="button" class="btn" id="estStop">Pause</button><button type="button" class="btn" id="estReset">Remettre à zéro</button></div>' +
       '<label class="field" style="margin-top:12px"><span class="field-label">Longueur d\'un pas (m)</span><input type="text" inputmode="decimal" id="estLen" value="' + String(est.len).replace(".", ",") + '"></label>' +
       '<p class="tiny muted" style="margin:0">Mesure-la : compte tes pas sur 50 m, puis 50 ÷ nombre de pas. En moyenne 0,7 à 0,8 m sur le plat, moins en montée.</p></div>' +
-      '<div class="card"><p class="tiny muted" style="margin:0">Repère approximatif : l\'erreur grandit avec la distance (souvent 5 à 10 %). L\'écran doit rester allumé : l\'iPhone coupe les capteurs quand il se verrouille. Si tu as du réseau ou du GPS, préfère « Retour à la voiture ». Fiche : « Revenir sur ses pas à la boussole ».</p></div>';
+      '<div class="card"><p class="tiny muted" style="margin:0">Repère approximatif : l\'erreur grandit avec la distance (souvent 5 à 10 %). L\'écran doit rester allumé : le téléphone coupe les capteurs quand il se verrouille. Si tu as du réseau ou du GPS, préfère « Retour à la voiture ». Fiche : « Revenir sur ses pas à la boussole ».</p></div>';
     estDraw();
   }
   function estDraw() {
@@ -4018,7 +4021,7 @@
         }
         requestAnimationFrame(loop);
       })();
-    }).catch(function () { box.innerHTML = '<p class="muted">Accès à la caméra refusé. Autorise-le dans Réglages > Safari > Caméra, ou utilise le comptage au doigt.</p>'; });
+    }).catch(function () { box.innerHTML = '<p class="muted">' + esc(tr(IOS ? "Accès à la caméra refusé. Autorise-le dans Réglages > Safari > Caméra, ou utilise le comptage au doigt." : "Accès à la caméra refusé. Autorise-le dans les réglages du site (cadenas à côté de l'adresse), ou utilise le comptage au doigt.")) + '</p>'; });
   }
   function drawSig(g, vals) {
     var W = 600, H = 120; g.clearRect(0, 0, W, H); if (vals.length < 3) return;
@@ -4247,6 +4250,16 @@
   var obStep = 0, obCountry = null, obAccepted = false;
   function isIos() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
   function isInstalled() { return navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches); }
+  // Android (Chrome) : proposer l'installation avec le vrai bouton du navigateur
+  function showInstall() { $all("[data-install]").forEach(function (b) { b.hidden = !installEvt || isInstalled(); }); var r = $("#installRow"); if (r) r.hidden = !installEvt || isInstalled(); }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; showInstall(); });
+  window.addEventListener("appinstalled", function () { installEvt = null; showInstall(); toast("Bivaska est installée"); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-install]"); if (!b || !installEvt) return;
+    var ev = installEvt; installEvt = null; ev.prompt();
+    (ev.userChoice || Promise.resolve({})).then(function (c) { if (c && c.outcome !== "accepted") installEvt = ev; showInstall(); });
+  });
+  showInstall();
   function obSteps() {
     var c = obCountry || getCountry(), urg = "112"; // numéro européen, marche partout et sans carte SIM
     var steps = [
@@ -4268,6 +4281,7 @@
       '<h2 class="ob-h">Avant de partir</h2>' +
       '<div class="ob-row">' + med("pin", "c-water") + '<div><b>Ta position</b><span>Pour te situer sur la carte et donner tes coordonnées aux secours. Elle reste sur ton téléphone.</span>' +
         '<button type="button" class="btn ob-geo" id="obGeo">' + ic("pin") + " Autoriser la position</button></div></div>" +
+      (!isIos() && !isInstalled() && installEvt ? '<div class="ob-row">' + med("aujourdhui", "c-amber") + '<div><b>Installe Bivaska</b><span>Installée, l\'appli s\'ouvre comme une vraie appli, marche hors ligne et garde tes données.</span><button type="button" class="btn ob-geo" data-install>Installer l\'appli</button></div></div>' : "") +
       (isIos() && !isInstalled() ? '<div class="ob-row">' + med("aujourdhui", "c-amber") + '<div><b>Installe Bivaska</b><span>Touche le bouton Partager de Safari, puis « Sur l\'écran d\'accueil ». Installée, l\'appli marche hors ligne et Safari n\'efface pas tes données.</span></div></div>' : "") +
       '<p class="ob-warn">Bivaska aide, mais ne remplace pas les secours. En danger, appelle le <b>' + esc(urg) + '</b>.</p>'
     ];
@@ -4313,7 +4327,7 @@
       if (!navigator.geolocation) { t.textContent = "Position indisponible sur cet appareil"; return; }
       t.disabled = true; t.textContent = "Demande en cours…";
       navigator.geolocation.getCurrentPosition(function () { t.innerHTML = ic("pin") + " Position autorisée"; t.classList.add("ok"); if (geoWatch == null) startGeo(); },
-        function (err) { t.disabled = false; t.textContent = err && err.code === 1 ? "Refusée : à activer dans Réglages > Safari" : "Réessayer"; },
+        function (err) { t.disabled = false; t.textContent = err && err.code === 1 ? (IOS ? "Refusée : à activer dans Réglages > Safari" : "Refusée : à activer dans les réglages du site") : "Réessayer"; },
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
     }
   });

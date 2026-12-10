@@ -82,5 +82,22 @@
  "Un compte existe déjà avec cette adresse : connecte-toi, ou utilise « Mot de passe oublié »": "Er bestaat al een account met dit adres: log in, of gebruik « Wachtwoord vergeten »",
  "Adresse pas encore confirmée : entre le code reçu par e-mail": "Adres nog niet bevestigd: geef de code in die je per e-mail kreeg",
  "Mot de passe trop court ou trop simple (8 caractères minimum)": "Wachtwoord te kort of te eenvoudig (minstens 8 tekens)",
- "Erreur": "Fout"
+ "Erreur": "Fout",
+ "Localisation refusée : autorise-la dans les réglages du site (cadenas à côté de l'adresse)": "Locatie geweigerd: sta ze toe in de site-instellingen (hangslot naast het adres)",
+ "Accès à la caméra refusé. Autorise-le dans Réglages > Safari > Caméra, ou utilise le comptage au doigt.": "Cameratoegang geweigerd. Sta het toe in Instellingen > Safari > Camera, of tel met je vinger.",
+ "Accès à la caméra refusé. Autorise-le dans les réglages du site (cadenas à côté de l'adresse), ou utilise le comptage au doigt.": "Cameratoegang geweigerd. Sta het toe in de site-instellingen (hangslot naast het adres), of tel met je vinger.",
+ "Refusée : à activer dans les réglages du site": "Geweigerd: zet het aan in de site-instellingen",
+ "3 coups de sifflet, une pause, en boucle : le signal de détresse. Volume à fond, mode silencieux et Ne pas déranger coupés.": "3 fluitstoten, een pauze, in een lus: het noodsignaal. Volume op maximum, stille modus en Niet storen uit.",
+ "Repère approximatif : l'erreur grandit avec la distance (souvent # à # %). L'écran doit rester allumé : le téléphone coupe les capteurs quand il se verrouille. Si tu as du réseau ou du GPS, préfère « Retour à la voiture ». Fiche : « Revenir sur ses pas à la boussole ».": "Ruwe indicatie: de fout groeit met de afstand (vaak 5 tot 10 %). Het scherm moet aan blijven: de telefoon schakelt de sensoren uit als hij vergrendelt. Heb je netwerk of gps, gebruik dan liever « Terug naar de auto ». Fiche: « Op je stappen terugkeren met het kompas ».",
+ "Installée, l'appli s'ouvre comme une vraie appli, marche hors ligne et garde tes données.": "Eenmaal geïnstalleerd opent ze als een echte app, werkt offline en bewaart je gegevens.",
+ "Installer l'appli": "App installeren",
+ "Installer l'appli sur ce téléphone": "App op deze telefoon installeren",
+ "Bivaska est installée": "Bivaska is geïnstalleerd",
+ "Ces infos restent uniquement sur ce téléphone.": "Deze info blijft alleen op deze telefoon.",
+ "Remplis aussi la": "Vul ook de",
+ "fiche médicale de l'iPhone": "medische ID van de iPhone",
+ "(appli Santé), lisible par un secouriste même téléphone verrouillé.": "(Gezondheid-app) in, leesbaar voor een hulpverlener, zelfs als de telefoon vergrendeld is.",
+ "Remplis aussi les": "Vul ook de",
+ "infos d'urgence du téléphone": "noodinformatie van de telefoon",
+ "(Paramètres > Sécurité et urgence), lisibles par un secouriste même téléphone verrouillé.": "in (Instellingen > Veiligheid en noodgevallen), leesbaar voor een hulpverlener, zelfs als de telefoon vergrendeld is."
 }

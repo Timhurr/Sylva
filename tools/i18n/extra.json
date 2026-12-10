@@ -82,5 +82,22 @@
  "Un compte existe déjà avec cette adresse : connecte-toi, ou utilise « Mot de passe oublié »": "An account already exists with this address: sign in, or use “Forgotten password”",
  "Adresse pas encore confirmée : entre le code reçu par e-mail": "Address not confirmed yet: enter the code you received by e-mail",
  "Mot de passe trop court ou trop simple (8 caractères minimum)": "Password too short or too simple (at least 8 characters)",
- "Erreur": "Error"
+ "Erreur": "Error",
+ "Localisation refusée : autorise-la dans les réglages du site (cadenas à côté de l'adresse)": "Location refused: allow it in the site settings (padlock next to the address)",
+ "Accès à la caméra refusé. Autorise-le dans Réglages > Safari > Caméra, ou utilise le comptage au doigt.": "Camera access refused. Allow it in Settings > Safari > Camera, or count with your finger.",
+ "Accès à la caméra refusé. Autorise-le dans les réglages du site (cadenas à côté de l'adresse), ou utilise le comptage au doigt.": "Camera access refused. Allow it in the site settings (padlock next to the address), or count with your finger.",
+ "Refusée : à activer dans les réglages du site": "Refused: turn it on in the site settings",
+ "3 coups de sifflet, une pause, en boucle : le signal de détresse. Volume à fond, mode silencieux et Ne pas déranger coupés.": "3 whistle blasts, a pause, repeated: the distress signal. Volume at maximum, silent mode and Do Not Disturb off.",
+ "Repère approximatif : l'erreur grandit avec la distance (souvent # à # %). L'écran doit rester allumé : le téléphone coupe les capteurs quand il se verrouille. Si tu as du réseau ou du GPS, préfère « Retour à la voiture ». Fiche : « Revenir sur ses pas à la boussole ».": "Rough guide: the error grows with distance (often 5 to 10%). The screen must stay on: the phone turns off the sensors when it locks. If you have a connection or GPS, prefer “Back to the car”. Sheet: “Retracing your steps with a compass”.",
+ "Installée, l'appli s'ouvre comme une vraie appli, marche hors ligne et garde tes données.": "Once installed, it opens like a real app, works offline and keeps your data.",
+ "Installer l'appli": "Install the app",
+ "Installer l'appli sur ce téléphone": "Install the app on this phone",
+ "Bivaska est installée": "Bivaska is installed",
+ "Ces infos restent uniquement sur ce téléphone.": "This information stays only on this phone.",
+ "Remplis aussi la": "Also fill in the",
+ "fiche médicale de l'iPhone": "iPhone Medical ID",
+ "(appli Santé), lisible par un secouriste même téléphone verrouillé.": "(Health app), readable by a rescuer even when the phone is locked.",
+ "Remplis aussi les": "Also fill in the",
+ "infos d'urgence du téléphone": "phone's emergency information",
+ "(Paramètres > Sécurité et urgence), lisibles par un secouriste même téléphone verrouillé.": "(Settings > Safety & emergency), readable by a rescuer even when the phone is locked."
 }

@@ -510,7 +510,7 @@
     <h2 id="iceTitle">Mes infos d'urgence</h2>
     <div id="iceView"></div>
     <div id="iceForm" hidden></div>
-    <p class="tiny muted">Ces infos restent uniquement sur ce téléphone. Remplis aussi la <b>fiche médicale de l'iPhone</b> (appli Santé), lisible par un secouriste même téléphone verrouillé.</p>
+    <p class="tiny muted">Ces infos restent uniquement sur ce téléphone. <span class="only-ios">Remplis aussi la <b>fiche médicale de l'iPhone</b> (appli Santé), lisible par un secouriste même téléphone verrouillé.</span><span class="only-android">Remplis aussi les <b>infos d'urgence du téléphone</b> (Paramètres > Sécurité et urgence), lisibles par un secouriste même téléphone verrouillé.</span></p>
     <div class="row"><button type="button" class="btn btn-ghost" data-close>Fermer</button><button type="button" class="btn btn-primary" id="btnIceEdit">Modifier</button></div>
   </div>
 </div>
@@ -722,6 +722,7 @@
       <button type="button" class="btn" id="btnExportKml">Exporter en KML</button>
     </div>
     <p class="tiny muted">Spots, lieu du bivouac, voiture et trajet du journal, pour ATAK, iTAK, Garmin, OsmAnd ou Google Earth.</p>
+    <div class="row" id="installRow" hidden><button type="button" class="btn btn-primary" data-install>Installer l'appli sur ce téléphone</button></div>
     <div class="row"><button type="button" class="btn" id="btnOnboard">Revoir la présentation</button></div>
     <div class="row">
       <button type="button" class="btn btn-ghost" data-close>Fermer</button>

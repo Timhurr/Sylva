@@ -1133,3 +1133,7 @@ html.ob-open, html.ob-open body{overflow:hidden}
 .pw-row input{flex:1;padding-right:84px}
 .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 10px}
 .acc-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
+
+/* Textes propres au téléphone (classe posée par app.js) */
+.only-ios,.only-android{display:none}
+html.ios .only-ios,html.android .only-android{display:inline}
