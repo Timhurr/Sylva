@@ -1,0 +1,12 @@
+{
+  "name": "bivaska-native",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Coquille Android (Capacitor) autour de la PWA Bivaska",
+  "scripts": { "copy": "node copy-web.js" },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}

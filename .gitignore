@@ -1,2 +1,6 @@
 tools/tests/shots/
 node_modules/
+native/www/
+native/android/
+native/node_modules/
+native/package-lock.json
